@@ -203,18 +203,26 @@ export default function AdminDashboard() {
             <CardHeader>
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <CardTitle>Shop Submissions</CardTitle>
-                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-auto">
-                  <TabsList>
-                    <TabsTrigger value="table" className="flex items-center gap-2">
-                      <TableIcon className="h-4 w-4" />
-                      Table
-                    </TabsTrigger>
-                    <TabsTrigger value="map" className="flex items-center gap-2">
-                      <Map className="h-4 w-4" />
-                      Map
-                    </TabsTrigger>
-                  </TabsList>
-                </Tabs>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant={activeTab === 'table' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setActiveTab('table')}
+                    className="flex items-center gap-2"
+                  >
+                    <TableIcon className="h-4 w-4" />
+                    Table
+                  </Button>
+                  <Button
+                    variant={activeTab === 'map' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setActiveTab('map')}
+                    className="flex items-center gap-2"
+                  >
+                    <Map className="h-4 w-4" />
+                    Map
+                  </Button>
+                </div>
               </div>
               
               {/* Filters */}
@@ -254,94 +262,98 @@ export default function AdminDashboard() {
               </div>
             </CardHeader>
             <CardContent>
-              <TabsContent value="table" className="mt-0">
-                {loading ? (
-                  <div className="flex justify-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                  </div>
-                ) : (
-                  <>
-                    <div className="overflow-x-auto">
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>Shop Name</TableHead>
-                            <TableHead>Owner</TableHead>
-                            <TableHead>Phone</TableHead>
-                            <TableHead>Daily Sale</TableHead>
-                            <TableHead>Sunday Sale</TableHead>
-                            <TableHead>Price Type</TableHead>
-                            <TableHead>Previous Supplier</TableHead>
-                            <TableHead>Location</TableHead>
-                            <TableHead>Collected By</TableHead>
-                            <TableHead>Date</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {shops.map((shop) => (
-                            <TableRow key={shop.id}>
-                              <TableCell className="font-medium">{shop.shopName}</TableCell>
-                              <TableCell>{shop.ownerName}</TableCell>
-                              <TableCell>{formatPhoneNumber(shop.phoneNumber)}</TableCell>
-                              <TableCell>{shop.dailySale} kg</TableCell>
-                              <TableCell>{shop.sundaySale} kg</TableCell>
-                              <TableCell>
-                                <Badge variant={shop.price === 'Amaravati' ? 'default' : 'secondary'}>
-                                  {shop.price}
-                                </Badge>
-                              </TableCell>
-                              <TableCell>{shop.previousSupplier || 'None'}</TableCell>
-                              <TableCell className="max-w-xs truncate" title={shop.location}>
-                                {shop.location}
-                              </TableCell>
-                              <TableCell>{shop.collectedBy}</TableCell>
-                              <TableCell>{formatDate(shop.timestamp)}</TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
+              {activeTab === 'table' && (
+                <div className="mt-0">
+                  {loading ? (
+                    <div className="flex justify-center py-8">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
                     </div>
-                    
-                    {/* Pagination */}
-                    {pagination.pages > 1 && (
-                      <div className="flex items-center justify-between mt-6">
-                        <p className="text-sm text-gray-700">
-                          Showing {((pagination.page - 1) * pagination.limit) + 1} to{' '}
-                          {Math.min(pagination.page * pagination.limit, pagination.total)} of{' '}
-                          {pagination.total} results
-                        </p>
-                        <div className="flex gap-2">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handlePageChange(pagination.page - 1)}
-                            disabled={pagination.page <= 1}
-                          >
-                            Previous
-                          </Button>
-                          <span className="flex items-center px-3 text-sm">
-                            Page {pagination.page} of {pagination.pages}
-                          </span>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handlePageChange(pagination.page + 1)}
-                            disabled={pagination.page >= pagination.pages}
-                          >
-                            Next
-                          </Button>
-                        </div>
+                  ) : (
+                    <>
+                      <div className="overflow-x-auto">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Shop Name</TableHead>
+                              <TableHead>Owner</TableHead>
+                              <TableHead>Phone</TableHead>
+                              <TableHead>Daily Sale</TableHead>
+                              <TableHead>Sunday Sale</TableHead>
+                              <TableHead>Price Type</TableHead>
+                              <TableHead>Previous Supplier</TableHead>
+                              <TableHead>Location</TableHead>
+                              <TableHead>Collected By</TableHead>
+                              <TableHead>Date</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {shops.map((shop) => (
+                              <TableRow key={shop.id}>
+                                <TableCell className="font-medium">{shop.shopName}</TableCell>
+                                <TableCell>{shop.ownerName}</TableCell>
+                                <TableCell>{formatPhoneNumber(shop.phoneNumber)}</TableCell>
+                                <TableCell>{shop.dailySale} kg</TableCell>
+                                <TableCell>{shop.sundaySale} kg</TableCell>
+                                <TableCell>
+                                  <Badge variant={shop.price === 'Amaravati' ? 'default' : 'secondary'}>
+                                    {shop.price}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>{shop.previousSupplier || 'None'}</TableCell>
+                                <TableCell className="max-w-xs truncate" title={shop.location}>
+                                  {shop.location}
+                                </TableCell>
+                                <TableCell>{shop.collectedBy}</TableCell>
+                                <TableCell>{formatDate(shop.timestamp)}</TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
                       </div>
-                    )}
-                  </>
-                )}
-              </TabsContent>
-              
-              <TabsContent value="map" className="mt-0">
-                <div className="h-96 rounded-lg overflow-hidden">
-                  <MapView shops={shops} loading={loading} />
+                      
+                      {/* Pagination */}
+                      {pagination.pages > 1 && (
+                        <div className="flex items-center justify-between mt-6">
+                          <p className="text-sm text-gray-700">
+                            Showing {((pagination.page - 1) * pagination.limit) + 1} to{' '}
+                            {Math.min(pagination.page * pagination.limit, pagination.total)} of{' '}
+                            {pagination.total} results
+                          </p>
+                          <div className="flex gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handlePageChange(pagination.page - 1)}
+                              disabled={pagination.page <= 1}
+                            >
+                              Previous
+                            </Button>
+                            <span className="flex items-center px-3 text-sm">
+                              Page {pagination.page} of {pagination.pages}
+                            </span>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handlePageChange(pagination.page + 1)}
+                              disabled={pagination.page >= pagination.pages}
+                            >
+                              Next
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
-              </TabsContent>
+              )}
+              
+              {activeTab === 'map' && (
+                <div className="mt-0">
+                  <div className="h-96 rounded-lg overflow-hidden">
+                    <MapView shops={shops} loading={loading} />
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
