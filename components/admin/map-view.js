@@ -27,6 +27,7 @@ export default function MapView({ shops, loading }) {
 
   useEffect(() => {
     setMounted(true)
+    fixLeafletIcons()
   }, [])
 
   if (!mounted) {
